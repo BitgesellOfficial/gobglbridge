@@ -55,14 +55,10 @@ func Worker_HTTP() {
 				fileInfo, _ = os.Stat(filePath)
 			}
 
-			file, err := os.Open(filePath)
-			if err != nil {
-				// this should not happen at this point
+			if err := serveStaticContent(w, r, filePath, fileInfo); err != nil {
 				http.Error(w, "unable to open", http.StatusInternalServerError)
 				return
 			}
-
-			http.ServeContent(w, r, file.Name(), fileInfo.ModTime(), file)
 		},
 	)
 
